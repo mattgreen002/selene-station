@@ -1,0 +1,473 @@
+/* =========================================================
+   SELENE STATION — styles.css
+   CP1520 Web Development · Project
+   Student: Matthew Green
+
+   TODO [2.1][2.4] In 2–3 sentences, explain what "cascading" means:
+   which rule wins when two rules target the same element?
+   ========================================================= */
+   /* Cascading is when the browser determines which css rule takes priority when 
+   multiple rules conflict. The more specific rules win. For example id is more specific
+   than class. If two rules have the same specifcity, the rule written later wins. */
+
+/* ---------- 1. Fonts (GIVEN — open-source, self-hosted) ---------- */
+@font-face {
+  font-family: "Orbitron";
+  src: url("../fonts/orbitron-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Orbitron";
+  src: url("../fonts/orbitron-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Orbitron";
+  src: url("../fonts/orbitron-latin-900-normal.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- 2. Site colours (GIVEN — change the values to choose your own colours) ---------- */
+/* Note: the SVG icons in icons/ are cyan (#78dce8). CSS cannot recolour an icon shown with <img>.
+   If you want them to match your palette, open each .svg in VS Code and change stroke="#78dce8". */
+:root {
+  --space: #141022;    /* page background      */
+  --panel: #241A36;    /* panel background     */
+  --panel-2: #302342;  /* cards, inner boxes   */
+  --line: #634975;     /* borders              */
+  --text: #F3EAFB;     /* main text            */
+  --muted: #BDAACD;    /* secondary text       */
+  --cyan: #D7B8FF;     /* h2, links            */
+  --yellow: #F5A9D0;   /* h3, buttons, current */
+  --pink: #E887BB;     /* accents              */
+  --green: #C5B6F2;    /* pre text, ONLINE     */
+  --radius: 14px;
+  --wrap: 1120px;
+}
+
+/* ---------- 3. Base elements ---------- */
+
+        html {
+              scroll-padding-top: 100px;  
+        }
+
+        body {
+                background-color: var(--space);
+                background-image: url(../images/stars-bg.jpg);
+                background-position: center;
+                background-size: cover;
+                background-attachment: fixed;
+                color:var(--text);
+                margin: 0;
+                font-family: "Inter", Arial, sans-serif;
+                font-size: 17px;
+                line-height: 1.65;
+                letter-spacing: 0.02em;
+        }
+        h1,h2,h3 {
+                font-family: "Orbitron", Arial, sans-serif;
+                letter-spacing: 0.06em;
+                line-height: 1.2;
+        }
+
+        h1 {
+                font-size: 2.6rem;
+                font-weight: 900;
+        }
+
+        h2 {
+                font-size: 1.6rem;
+                color: var(--cyan)   
+        }
+
+        h3 {
+                font-size: 1.1rem;
+                color: var(--yellow);
+                word-spacing: 0.5rem;
+        }
+
+        a {
+                color: var(--cyan);
+        }
+
+        a:hover, a:focus {
+                color: var(--yellow);
+        }
+
+        img {
+                max-width: 100%;
+                height: auto;
+        }
+
+        hr {
+                border: none;
+                height: 2px;
+                background: linear-gradient(to right, var(--cyan), var(--pink));
+                margin: 3rem 0;
+        }
+
+/* ---------- 4. Layout wrappers ---------- */
+        .wrap{
+                box-sizing: border-box;
+                width: 100%;
+                max-width: var(--wrap);
+                margin: 0 auto;
+                padding: 0 24px;
+        }
+
+        .panel {
+                background-color: rgba(36, 26, 54, 0.9);
+                border: 1px solid var(--line);
+                padding: 32px;
+                margin: 32px 0;
+                border-radius: var(--radius);
+        }
+
+        .panel::after {
+                content: "";
+                display: block;
+                clear: both;
+        }
+
+/* ---------- 5. Header + navigation ---------- */
+        .site-header {
+                position: sticky;
+                top: 0;
+                z-index: 50;
+                background-color: var(--space);
+                border-bottom: 1px solid var(--line);
+        }
+
+        .site-header .wrap {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                min-height: 76px;
+        }
+        
+        .brand {
+                display: flex;
+                gap: 12px;
+                text-decoration: none;
+                font-family: "Orbitron", Arial, sans-serif;
+                font-weight: 900;
+                letter-spacing: 0.12em;
+        }
+
+        .brand span {
+                color: var(--yellow);
+        }
+
+        .main-nav ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                display: flex;
+                gap: 8px;
+        }
+
+        .main-nav a {
+                display: block;
+                border-radius: 999px;
+                padding: 8px 14px;
+                color: var(--muted);
+        }
+        .main-nav a:hover, .main-nav a:focus {
+                background-color: var(--cyan);
+                color: var(--space);
+        }
+        
+        .main-nav a.current {
+                background-color: var(--yellow);
+                color: var(--space);
+        }
+
+/* ---------- 6. Hero + banners ---------- */
+        .hero {
+                background-image:
+                linear-gradient(to right, rgba(20, 16, 34, 0.9), transparent),
+                url("../images/hero-earthrise.jpg");
+                background-size: cover;
+                min-height: 520px;
+                display: flex;
+                align-items: center;
+        }
+
+        .eyebrow {
+                font-family: "Orbitron", Arial, sans-serif;
+                font-weight: 500;
+                color: var(--pink);
+                text-transform: uppercase;
+                letter-spacing: 0.25em;
+        }
+        
+        .banner {
+            background-image:
+            linear-gradient(to bottom, rgba(20, 16, 30, 0.9), transparent), url("../images/hero-earthrise.jpg");
+            background-size: cover; 
+            padding: 72px 0 40px;
+            background-position: center, center 60%; 
+        }
+
+        .button {
+                display: inline-block;
+                border-radius: 999px;
+                background-color: var(--yellow);
+                color: var(--space);
+                text-transform: uppercase;
+                box-shadow: 0 0 18px rgba(245, 169, 208, 0.4);
+                padding: 12px 24px;
+                text-decoration: none;
+        }
+
+        .button:hover {
+        background-color: var(--pink);
+        }
+
+/* ---------- 7. Home page ---------- */
+
+        .float-right {
+                float: right;
+                width: 300px;
+                margin: 0 0 16px 32px;
+        }
+
+        .lead::first-letter {
+                float: left;
+                font-family: "Orbitron", Arial, sans-serif;
+                font-size: 3.4rem;
+                line-height: 1;
+                color: var(--yellow);
+        }
+
+        .lead::first-line {
+                font-weight: 600;
+        }
+        
+        .features {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 18px;
+                list-style: none;
+        }
+
+        .features > li {
+                position: relative;
+                border-left: 3px solid var(--cyan);
+                padding-left: 64px;
+        }
+
+        .features img {
+                position:absolute;
+                top: 0;
+                left: 16px;
+                width: 30px;
+        }
+
+        .steps li::marker {
+                color: var(--pink);
+        }
+
+        .facts {
+        list-style: square;
+        column-count: 2;
+        }
+
+
+/* ---------- 8. Mission page ---------- */
+
+        .toc {
+                background-color: var(--panel-2);
+                padding: 24px;
+        }
+
+        .toc ol {
+                list-style-type: upper-roman;
+        }
+        
+        .timeline {
+                position: relative;
+                border-left: 2px dashed var(--line);
+                padding-left: 36px;
+        }
+
+        .timeline dt {
+                position: relative;
+        }
+        .timeline dt::before {
+                content:"";
+                position: absolute;
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                background-color: var(--pink);
+                left: -43px;
+                top: 0.5em;
+                box-shadow: 0 0 10px var(--pink);
+
+        } 
+        
+        .crew {
+                list-style: square;
+        }
+
+        .crew ol {
+                list-style-type: lower-alpha;
+        }
+        
+        .crew ul {
+                list-style-type: circle ;
+        }
+
+        pre.log {
+                background-color:var(--space);
+                color: var(--green);
+                overflow-x: auto;
+                padding: 16px;
+                border: 1px solid var(--line);
+        }
+
+        .url-anatomy {
+                font-family: monospace;
+        }
+
+        .url-anatomy .protocol {
+                color: var(--cyan);
+        }
+
+        .url-anatomy .domain {
+                color: var(--yellow);
+        }
+
+        .url-anatomy .path {
+                color: var(--green);
+        }
+
+        .url-anatomy .fragment {
+                color: var(--pink);
+        }
+
+        .back-top {
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+        }
+                                 
+
+/* ---------- 9. Modules page: cards ---------- */
+/* TODO [2.10] .cards — display flex, wrap, gap 24px                                           */
+/* TODO [2.14][2.16] .card — position relative; overflow hidden; flex 1 1 300px; panel-2 bg   */
+/* TODO .card img — display block, width 100%  (OPTIONAL extra: zoom on .card:hover)          */
+/* TODO [2.14][2.17] .badge — position absolute top-right, z-index 2, pink (rotating it is optional) */
+
+/* ---------- 10. Modules page: table ---------- */
+/* TODO [1.4.6][1.4.10] .rates — width 100%, border-collapse collapse,
+        background colour + ../images/grid-bg.png                                              */
+/* TODO [1.4.4] .rates caption — top, left-aligned, Orbitron, yellow                           */
+/* TODO [1.4.6][1.4.7] .rates th, .rates td — 1px border, padding 12px 14px, height 48px       */
+/* TODO [1.4.11] thead th (column headings) — centred, middle;
+        tbody th (module names) — left, top, width 22%;  td (prices) — right-aligned          */
+/* TODO [1.4.9] tbody tr:nth-child(even) — faint stripe;  tbody tr:hover — yellow tint         */
+/* TODO .rates td.term — left-aligned, muted (the "30 days / 90 days" cells)                  */
+/* TODO tfoot td — centred, italic, muted                                                      */
+/* TODO [2.5] #rates-summary (ID selector) — cyan left border, padding-left 12px             */
+/* TODO .table-scroll — overflow-x auto;  .table-scroll .rates — min-width 620px               */
+/* TODO [2.16] .specs — max-height 220px, overflow auto                                         */
+/* TODO [2.16] .clip-circle — float left, 180×180, object-fit cover, clip-path circle(48%)     */
+
+/* ---------- 11. Explore page ---------- */
+/* TODO .map-figure — margin 0, overflow-x auto;  .map-figure img — display block, max-width none
+        (hotspot coords are fixed pixels: the map must NOT shrink, it scrolls inside its box instead) */
+/* TODO .status — flex row, panel-2 background; .status strong green                          */
+/* TODO [2.10] .zones — display grid, 3 equal columns, gap 18px                                */
+/* TODO .zone — panel-2 card;  .zone:target — yellow border + glow  [2.12]                     */
+/* TODO [2.18] .zone .secret — display none;  .zone:hover .secret AND .zone:target .secret — display block  */
+/* TODO .hint — muted, small                                                                    */
+/* TODO [2.14][2.17] .postcards — position relative, height 330px, max-width 640px, centred;
+        .postcards img — position absolute, width 340px, thick white border (postcard look)
+        img 1, 2, 3 (use :nth-child) — different left/top, z-index 1, 2, 3 (tilting them is optional)
+        .postcards img:hover AND .postcards img:focus — z-index 10                                       */
+
+/* ---------- 12. Apply page: form ---------- */
+/* TODO [2.10] .form-layout — grid, columns minmax(0, 2fr) minmax(0, 1fr), gap 28px            */
+/* TODO [3.10] fieldset — min-width 0, border, radius, padding;  legend — Orbitron, yellow     */
+/* TODO .field label, .field .label — display block, bold, small bottom margin                */
+/* TODO [3.4] input[type="text"], [type="email"], [type="tel"], [type="date"], select, textarea
+        (ATTRIBUTE selectors) — width 100%, box-sizing border-box, padding, dark bg, radius     */
+/* TODO input[type="file"] — max-width 100%                                                    */
+/* TODO [2.12] input:focus, select:focus, textarea:focus — cyan outline                        */
+/* TODO fieldset.group — no border, no padding; its legend — normal font, text colour, bold
+   TODO .group .choice — display inline-block, right margin, normal weight                                          */
+/* TODO .form-buttons — flex; style submit (yellow pill), reset (outline), image (round)      */
+/* TODO .side-note — panel-2 box;  kbd — small bordered key                                    */
+
+/* ---------- 13. Footer ---------- */
+        .site-footer {
+                margin-top: 48px;
+                padding: 32px 0;
+                background-color: var(--space);
+                border-top: 1px solid var(--line);
+                color: var(--muted);
+                font-family: monospace
+        }
+        .site-footer .wrap {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+        }
+
+/* ---------- 14. Responsive [2.13] ---------- */
+
+        @media (max-width: 750px) {
+                .site-header {
+                        position: static;
+                }
+                .site-header .wrap {
+                        flex-direction: column;
+                }
+                .main-nav ul {
+                        flex-wrap: wrap;
+                        justify-content: center;
+                }
+                html {
+                        scroll-padding-top: 16px;
+                }
+                .float-right {
+                        float: none;
+                        width: 220px;
+                        display: block;
+                        margin: 0 auto 16px;
+                }
+                .features {
+                        grid-template-columns: minmax(0, 1fr);
+                }
+                .facts {
+                        column-count: 1;
+                }
+                .panel {
+                        padding: 20px;
+                }
+        }
+

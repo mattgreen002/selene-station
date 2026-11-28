@@ -1,0 +1,66 @@
+/* =========================================================
+   SELENE STATION — print.css   [2.19]
+   Linked with media="print" — these rules ONLY apply when printing / saving as PDF.
+   Test it: browser menu → Print → Preview.
+   ========================================================= */
+        @page {
+                margin: 2cm;
+        }
+        
+        * {
+                background: transparent !important;
+                color: black !important;
+                box-shadow: none !important;
+                text-shadow: none !important;
+        }
+
+        body {
+                background: white !important;
+                font-family: Georgia, serif;
+                font-size: 12pt;   
+        }
+
+        .main-nav,
+        .button,
+        .back-top,
+        .site-footer a[href="#top"] {
+                display: none !important;
+        }
+
+        .site-header {
+                position: static;
+                border-bottom: 2px solid black;
+        }
+        
+        .hero,
+        .banner {
+                min-height: 0;
+        }
+        
+        .wrap {
+                padding-left: 0;
+                padding-right: 0;
+        }
+
+        .panel {
+        border: 1px solid gray !important;
+        padding: 12px;
+        }
+
+        a[href^="http"]::after {
+                content: " (" attr(href) ")";
+                font-size: 9pt;
+        }
+
+        pre.log {
+                max-height: none;
+                overflow: visible;
+        }
+
+        figure {
+                page-break-inside: avoid;
+        }
+
+        h2 {
+                page-break-after: avoid;
+        }

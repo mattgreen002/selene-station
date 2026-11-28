@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The story, timeline and crew structure of Selene Station.">
+  <meta name="keywords" content="Moon, lunar base, space habitat, residency, Selene Station">
+  <meta name="author" content="Matthew Green">
+
+  <title>Mission | Selene Station</title>
+
+  <!-- Favicon (given) -->
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+
+  <style>
+    #profile {
+      border-color: var(--pink);
+      border-width: 2px;
+    }
+
+    #profile img {
+      float: left;
+      margin: 0 16px 8px 0;
+    }
+  </style>
+</head>
+
+<body id="top">
+  <!-- Selene Station is a fictional business made for CP1520-->
+
+  <!-- ===================================================== -->
+  <!-- HEADER — build it in index.html, then copy it to every page.     -->
+  <!-- On each page, only THAT page's link gets class="current".     -->
+  <!-- ===================================================== -->
+  <header class="site-header">
+    <div class="wrap">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Selene Station Logo" width="52" height="52">SELENE <span>STATION</span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="mission.html" class="current" aria-current="page">Mission</a></li>
+          <li><a href="modules.html">Modules</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="apply.html">Apply</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= BANNER ================= -->
+    <section class="banner">
+      <div class="wrap">
+        <p class="eyebrow">Our mission</p>
+        <h1>From footprint to town</h1>
+        <p>How a scientific outpost became a place where people raise families, run businesses and grow strawberries.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- ================= TABLE OF CONTENTS ================= -->
+      <nav class="toc panel" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#story">Our story</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#crew">Crew departments</a></li>
+          <li><a href="#log">Mission log</a></li>
+          <li><a href="#address">Our address on the web</a></li>
+        </ol>
+      </nav>
+
+      <!-- ================= STORY ================= -->
+      <!-- TODO [1.2.1] give this section id="story" -->
+      <section class="panel" id="story">
+        <h2>Our story</h2>
+        <p>Selene began as a <abbr title="Lunar Surface Research Outpost">LSRO</abbr> with four scientists and one very small kitchen. The goal was <strong>permanent human presence</strong>, not another flag-and-footprint visit.</p>
+        <p>The breakthrough came when engineers learned to split ice from the south pole into H<sub>2</sub>O for drinking and O<sub>2</sub> for breathing. Suddenly every m<sup>2</sup> of habitat could be supported locally. As one founder put it in <cite>Lunar Living Quarterly</cite>, <q>the Moon stopped being a destination and became an address</q>.</p>
+        <p>Logical vs physical: <strong>strong</strong> and <em>em</em> carry meaning; <b>b</b> (draws attention) and <i>i</i> (a different voice, e.g. a term) are styled the same way but add no extra importance. <mark>Highlighted</mark> text marks something relevant.</p>
+        <!--We normally avoid inline css because if you wanted to change it across multiple pages, you'd have to hard code it every single time-->
+        <p style="font-weight:bold; color: #F5A9D0;">This sentence uses an inline style &mdash; required once for outcome 1.1.4, and the reason we normally avoid them.</p>
+        <p><a class="back-top" href="#top">&uarr; Back to top </a></p>
+      </section>
+
+      <hr>
+
+      <!-- ================= TIMELINE ================= -->
+      <section class="panel" id="timeline">
+        <h2>Timeline</h2>
+        <dl class="timeline">
+          <dt>2031</dt><dd>First crewed landing of the new lunar programme.</dd>
+          <dt>2038</dt><dd>Outpost LSRO opens with four permanent scientists.</dd>
+          <dt>2046</dt><dd>Ice-mining plant delivers the first locally made water.</dd>
+          <dt>2055</dt><dd>Hydroponic greenhouse feeds the whole crew for a full year.</dd>
+          <dt>2063</dt><dd>Renamed Selene Station; first civilian residents arrive.</dd>
+          <dt>2070</dt><dd>412 residents. Residency applications open to the public.
+          </dd> 
+        </dl>
+        <p><a class="back-top" href="#top">&uarr; Back to top </a></p>
+      </section>
+
+      <!-- ================= CREW ================= -->
+      <section class="panel" id="crew">
+        <h2>Crew departments</h2>
+        <ul class="crew">
+          <li>Operations
+            <ol>
+              <li>Life support</li>
+              <li>Power &amp; solar farm</li>
+              <li>Docking &amp; logistics</li>
+            </ol>
+          </li>
+          <li>Science
+            <ol>
+              <li>Lunar geology</li>
+              <li>Low-gravity biology</li>
+              <li>Deep-space astronomy</li>
+            </ol>
+          </li>
+          <li>Community
+            <ul>
+              <li>Medical bay</li>
+              <li>School &amp; library</li>
+              <li>Arts &amp; media</li>
+            </ul>
+          </li>
+        </ul>
+              <p><a class="back-top" href="#top">&uarr; Back to top </a></p>
+      </section>
+
+      <!-- ================= MISSION LOG ================= -->
+      <section class="panel" id="log">
+        <h2>Mission log</h2>
+        <p>Our duty officers still keep the log the old way &mdash; as fixed-width text.</p>
+        <pre class="log">
+  CYCLE    EVENT                      STATUS     CREW
+  -------  -------------------------  ---------  ----
+  2070-01  Solar farm expansion       COMPLETE    38
+  2070-02  Greenhouse bay 4 online    COMPLETE    12
+  2070-03  Rover fleet upgrade        ACTIVE      21
+  2070-04  Residency cycle B intake   OPEN       ---</pre>
+        
+              <p><a class="back-top" href="#top">&uarr; Back to top </a></p>
+      </section>
+
+      <!-- ================= URL ANATOMY ================= -->
+      <section class="panel" id="address">
+        <h2>Our address on the web</h2>
+        <p class="url-anatomy"><span class="protocol">https://</span><span class="domain">selene-station.netlify.app</span><span class="path">/mission.html</span><span class="fragment">#timeline</span></p>
+        <dl class="url-parts">
+          <dt>Protocol</dt><dd>https &mdash; the secure rules the browser uses to talk to the server.</dd>
+          <dt>Domain</dt><dd>selene-station.netlify.app &mdash; the name of the server that hosts the site.</dd>
+          <dt>Path/file</dt><dd>/mission.html &mdash; the exact page on that server.</dd>
+          <dt>Fragment</dt><dd>#timeline &mdash; the element id the browser scrolls to.</dd>
+        </dl>
+             <p><a class="back-top" href="#top">&uarr; Back to top </a></p>
+      </section>
+
+      <!-- ================= RESIDENT PROFILE (personal feature) ================= -->
+       <section class="panel" id="profile">
+       <h2>Resident profile</h2>
+       <img src="images/station-ai-emblem.png" alt="lavender microchip logo" width="80" height="80">
+       <p>I am the Station AI Systems Technician at Selene Station. I work with the station&rsquo;s AI, "Selene", to ensure everything is running properly. I have a Hab Pod in the small residential area next to the lab - where all the techs live.  Since I am the only AI tech on site, I have to work long hours every day and I usually end up sleeping in the lab. The thing I miss most about Earth is the sheer amount of people around at all times; plenty to give me a day off. </p>
+             <p><a class="back-top" href="#top">&uarr; Back to top </a></p>
+       </section>
+    </div>
+  </main>
+
+  <!-- ===================================================== -->
+  <!-- FOOTER — identical on every page                       -->
+  <!-- ===================================================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p>&copy; 2070 Selene Station Residency Authority &mdash; Mare Tranquillitatis, The Moon</p>
+        <p>Fictional website built for CP1520 Web Development by <strong>Matthew Green</strong></p>
+      </div>
+      <nav aria-label="Footer">
+        <p><a href="https://www.nasa.gov/humans-in-space/artemis/" target="_blank" rel="noopener">Real lunar missions: NASA Artemis</a></p>
+        <p><a href="#top">Back to top &uarr;</a></p>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
